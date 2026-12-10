@@ -102,16 +102,26 @@ A few choices keep the number from flattering anyone:
 - A test that only writes down what the code does today (because nothing says what it should do) is marked, and
   the rate without those tests' kills is printed beside the headline.
 
-## Works with the other three
+## Works with the other five
 
-- [Audit-to-A](https://github.com/MorinelloA/audit-improvement-prompt): its layer map, critical flows, testing
-  findings and coverage report decide which modules go first. Re-run Audit-to-A afterwards to close those findings.
-- [Zero-Drift Upgrade](https://github.com/MorinelloA/zero-drift-upgrade-prompt): run this first and the upgrade's
-  tests oracle has a suite worth trusting, with its flaky tests already found.
-- [UI/UX Audit and Fix](https://github.com/MorinelloA/ui-ux-audit-and-fix-prompt): its layout spec is an end-to-end
-  suite, which mutation runs leave out.
+- [Audit-to-A](https://github.com/MorinelloA/audit-improvement-prompt) grades a codebase from real tool output and
+  lays out the steps to an A. Its layer map, critical flows, testing findings and coverage report decide which modules
+  go first. Re-run Audit-to-A afterwards to close those findings.
+- [UI/UX Audit and Fix](https://github.com/MorinelloA/ui-ux-audit-and-fix-prompt) reviews every screen at phone,
+  tablet and desktop sizes, then fixes the layout. Its layout spec is an end-to-end suite, which mutation runs leave
+  out.
+- [Zero-Drift Upgrade](https://github.com/MorinelloA/zero-drift-upgrade-prompt) upgrades frameworks one step at a time
+  and checks nothing else changed. Run this first and the upgrade's tests oracle has a suite worth trusting, with its
+  flaky tests already found.
+- [Measured Performance](https://github.com/MorinelloA/measured-performance-prompt) makes an app faster without
+  changing what it does, and measures each fix.
+- [Failure Drill](https://github.com/MorinelloA/failure-drill-prompt) breaks an app's database, APIs and queues on
+  purpose, then fixes how it copes. Where this run's mutation setup is in place, it mutation-tests the lines its fixes
+  changed.
 
-The agent reads all three and writes into none.
+This agent reads the first three and writes into none.
+
+All six are described at [tonyt908.com/prompts](https://tonyt908.com/prompts/).
 
 ## What it doesn't cover
 
